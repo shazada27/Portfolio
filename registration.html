@@ -1,112 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Inquiry & Booking - Muhammad Ahmad</title>
     <!-- LINK TO EXTERNAL CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <header>
-        <h1>Project Inquiry & Client Registration</h1>
+      <h1>Project Inquiry &amp; Client Registration</h1>
     </header>
-    
-    <nav>
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="information.html" class="nav-link">Information</a>
-        <a href="registration.html" class="nav-link active-page">Inquiry</a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="planner.html" class="nav-link">Planner</a>
+      <a href="information.html" class="nav-link">Information</a>
+      <a
+        href="registration.html"
+        class="nav-link active-page"
+        aria-current="page"
+        >Inquiry</a
+      >
     </nav>
 
-    <main class="container">
-        
-       
+    <main class="container" style="max-width: 800px">
+      <p class="muted">Please use dummy details for this assignment demo.</p>
 
-        <form action="#" method="POST" id="inquiry-form">
-            
-            <!-- Group 1: Personal Details & Password -->
-            <fieldset>
-                <legend>Client Details & Account Setup</legend>
-                
-                <div class="form-group">
-                    <label for="fullName">Full Name:</label>
-                    <input type="text" id="fullName" name="fullName" required placeholder="e.g. John Doe">
-                </div>
+      <!-- novalidate: validation is done by registration.js, not the browser -->
+      <form id="inquiry-form" name="inquiry" novalidate>
+        <!-- Group 1: Personal details -->
+        <fieldset>
+          <legend>Client Details</legend>
 
-                <div class="form-group">
-                    <label for="userEmail">Email Address:</label>
-                    <input type="email" id="userEmail" name="userEmail" required placeholder="e.g. client@example.com">
-                </div>
+          <div class="form-group">
+            <label for="full-name">Full Name:</label>
+            <input
+              type="text"
+              id="full-name"
+              name="fullName"
+              autocomplete="name"
+              placeholder="e.g. John Doe"
+              aria-describedby="err-name"
+            />
+            <span class="error" id="err-name"></span>
+          </div>
 
-                <div class="form-group">
-                    <label for="userPassword">Create Account Password:</label>
-                    <input type="password" id="userPassword" name="userPassword" required minlength="8" placeholder="Minimum 8 characters">
-                    <small>Must be at least 8 characters long.</small>
-                </div>
+          <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="e.g. client@example.com"
+              aria-describedby="err-email"
+            />
+            <span class="error" id="err-email"></span>
+          </div>
 
-                <div class="form-group">
-                    <label for="userAge">Age:</label>
-                    <input type="number" id="userAge" name="userAge" min="18" max="99" placeholder="18 - 99">
-                </div>
-            </fieldset>
+          <div class="form-group">
+            <label for="age">Age (16 to 65):</label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              placeholder="16 - 65"
+              aria-describedby="err-age"
+            />
+            <span class="error" id="err-age"></span>
+          </div>
+        </fieldset>
 
-            <!-- Group 2: Project Specifications -->
-            <fieldset>
-                <legend>Project Scope & Booking</legend>
+        <!-- Group 2: Project specifications -->
+        <fieldset>
+          <legend>Project Scope &amp; Booking</legend>
 
-                <div class="form-group">
-                    <label for="startDate">Preferred Start Date:</label>
-                    <input type="date" id="startDate" name="startDate">
-                </div>
+          <div class="form-group">
+            <label for="project-type">Project Type:</label>
+            <select
+              id="project-type"
+              name="projectType"
+              aria-describedby="err-type"
+            >
+              <option value="">-- Select a project type --</option>
+              <option value="Laravel Web Application">
+                Laravel Web Application
+              </option>
+              <option value="WordPress Plugin">WordPress Plugin</option>
+              <option value="WooCommerce Store">WooCommerce Store</option>
+              <option value="API Integration">API Integration</option>
+              <option value="Automation Script">Automation Script</option>
+              <option value="Maintenance and Support">
+                Maintenance and Support
+              </option>
+            </select>
+            <span class="error" id="err-type"></span>
+          </div>
 
-                <div class="form-group">
-                    <label for="serviceType">Primary Service Needed:</label>
-                    <select id="serviceType" name="serviceType" required>
-                        <option value="" disabled selected>-- Select a Service --</option>
-                        <option value="laravel">Laravel SaaS Development</option>
-                        <option value="wordpress">Custom WordPress Plugin</option>
-                        <option value="database">Database & Query Optimization</option>
-                    </select>
-                </div>
+          <div class="form-group">
+            <label for="preferred-date">Preferred Start Date:</label>
+            <input
+              type="date"
+              id="preferred-date"
+              name="preferredDate"
+              aria-describedby="err-date"
+            />
+            <span class="error" id="err-date"></span>
+          </div>
+        </fieldset>
 
-                <div class="form-group">
-                    <label>Do you have existing server hosting?</label>
-                    <div class="radio-group">
-                        <label for="hostYes"><input type="radio" id="hostYes" name="hostingReady" value="yes"> Yes, hosted</label>
-                        <label for="hostNo"><input type="radio" id="hostNo" name="hostingReady" value="no"> No, need setup</label>
-                    </div>
-                </div>
+        <fieldset>
+          <legend>Preferred Contact Method</legend>
+          <div class="radio-group">
+            <label for="contact-email"
+              ><input
+                type="radio"
+                id="contact-email"
+                name="contact"
+                value="Email"
+                checked
+              />
+              Email</label
+            >
+            <label for="contact-whatsapp"
+              ><input
+                type="radio"
+                id="contact-whatsapp"
+                name="contact"
+                value="WhatsApp"
+              />
+              WhatsApp</label
+            >
+            <label for="contact-phone"
+              ><input
+                type="radio"
+                id="contact-phone"
+                name="contact"
+                value="Phone call"
+              />
+              Phone call</label
+            >
+          </div>
+        </fieldset>
 
-                <div class="form-group">
-                    <label>Additional Requirements:</label>
-                    <div class="checkbox-group">
-                        <label for="optSEO"><input type="checkbox" id="optSEO" name="extras" value="seo"> API Documentation</label>
-                        <label for="optDesign"><input type="checkbox" id="optDesign" name="extras" value="design"> UI/UX Styling</label>
-                        <label for="optSupport"><input type="checkbox" id="optSupport" name="extras" value="support"> Monthly Maintenance</label>
-                    </div>
-                </div>
+        <fieldset aria-describedby="err-services">
+          <legend>Services of Interest (choose at least one)</legend>
+          <div class="checkbox-group">
+            <label for="svc-dev"
+              ><input
+                type="checkbox"
+                id="svc-dev"
+                name="services"
+                value="Development"
+              />
+              Development</label
+            >
+            <label for="svc-auto"
+              ><input
+                type="checkbox"
+                id="svc-auto"
+                name="services"
+                value="Automation &amp; Integration"
+              />
+              Automation &amp; Integration</label
+            >
+            <label for="svc-support"
+              ><input
+                type="checkbox"
+                id="svc-support"
+                name="services"
+                value="Support Add-ons"
+              />
+              Support Add-ons</label
+            >
+          </div>
+          <span class="error" id="err-services"></span>
+        </fieldset>
 
-                <div class="form-group">
-                    <label for="projectNotes">Project Overview / Additional Notes:</label>
-                    <textarea id="projectNotes" name="projectNotes" rows="4" maxlength="500" placeholder="Provide a short description of your project..."></textarea>
-                </div>
-            </fieldset>
+        <fieldset>
+          <legend>Comments</legend>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="comments"
+              >Project overview / notes (optional, maximum 200
+              characters):</label
+            >
+            <textarea
+              id="comments"
+              name="comments"
+              rows="4"
+              placeholder="Provide a short description of your project..."
+              aria-describedby="err-comments char-count"
+            ></textarea>
+            <div class="char-count" id="char-count">0 / 200</div>
+            <span class="error" id="err-comments"></span>
+          </div>
+        </fieldset>
 
-            <!-- Form Buttons -->
-            <div class="form-actions">
-                <button type="submit" class="btn btn-submit">Submit Inquiry</button>
-                <button type="reset" class="btn btn-reset">Reset Form</button>
-            </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-submit">Submit Inquiry</button>
+          <button type="reset" class="btn btn-reset">Reset Form</button>
+        </div>
+      </form>
 
-        </form>
-
+      <!-- Confirmation summary (hidden until a valid submit) -->
+      <section
+        class="card summary hidden"
+        id="confirmation"
+        aria-labelledby="confirm-heading"
+        aria-live="polite"
+        style="margin-top: 30px"
+      >
+        <h2 id="confirm-heading">Inquiry received</h2>
+        <p>Thank you. This is a summary of what you entered:</p>
+        <dl id="confirmation-list"></dl>
+      </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Muhammad Ahmad. All rights reserved.</p>
+      <p>
+        &copy; 2026 Muhammad Ahmad (Fa-24-BSCS-250, Section I). All rights
+        reserved.
+      </p>
     </footer>
 
-</body>
+    <script src="registration.js"></script>
+  </body>
 </html>

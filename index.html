@@ -1,72 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Muhammad Ahmad | Web Developer Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body style="font-family: 'Inter', Arial, sans-serif; background-color: #090e17; color: #f8fafc; margin: 0; padding: 0; line-height: 1.7;">
-
-    <!-- Header containing website title -->
-    <header style="background-color: #131c2c; padding: 25px 20px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-        <h1 style="margin: 0; font-size: 2.2rem; letter-spacing: -0.5px; color: #f8fafc;">Muhammad Ahmad</h1>
-        <p style="color: #38bdf8; font-family: 'Fira Code', monospace; margin-top: 5px; font-size: 0.95rem;">Full-Stack Web Developer & CS Student</p>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Muhammad Ahmad</h1>
+      <p class="tagline">Full-Stack Web Developer &amp; CS Student</p>
     </header>
 
-    <!-- Navigation links to all three pages -->
-<nav style="background-color: rgba(9, 14, 23, 0.95); padding: 15px 20px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); position: sticky; top: 0;">
-    <a href="index.html" style="color: #38bdf8; text-decoration: underline; text-underline-offset: 6px; margin: 0 18px; font-weight: 600; font-family: 'Fira Code', monospace;">Home</a>
-    <a href="information.html" style="color: #94a3b8; text-decoration: none; margin: 0 18px; font-weight: 600; font-family: 'Fira Code', monospace;">Information</a>
-    <a href="registration.html" style="color: #94a3b8; text-decoration: none; margin: 0 18px; font-weight: 600; font-family: 'Fira Code', monospace;">Inquiry</a>
-</nav>
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="nav-link active-page" aria-current="page"
+        >Home</a
+      >
+      <a href="planner.html" class="nav-link">Planner</a>
+      <a href="information.html" class="nav-link">Information</a>
+      <a href="registration.html" class="nav-link">Inquiry</a>
+    </nav>
 
-<!-- Main Content Area -->
-<main style="max-width: 1050px; margin: 0 auto; padding: 40px 24px;">
-        
-        <!-- Section 1: Hero & Introduction -->
-        <section style="background-color: #131c2c; padding: 40px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 35px; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px;">
-                
-                <div style="flex: 1; min-width: 280px;">
-                    <span style="color: #38bdf8; font-family: 'Fira Code', monospace; font-size: 0.95rem; display: block; margin-bottom: 10px;">Hello, my name is</span>
-                    <h2 style="font-size: 2.5rem; margin: 0 0 15px 0; font-weight: 800; line-height: 1.2; color: #ffffff;">I build scalable web applications.</h2>
-                    <p style="color: #94a3b8; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.8;">
-                        I am a Computer Science student and web developer specializing in <strong>Laravel PHP</strong>, custom <strong>WordPress integrations</strong>, and automated API workflows. I focus on creating fast, reliable digital experiences.
-                    </p>
-                    <a href="registration.html" style="background-color: #38bdf8; color: #090e17; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 700; display: inline-block;">Send Project Inquiry</a>
-                </div>
+    <main class="container">
+      <!-- Hero -->
+      <section class="card hero">
+        <div class="hero-text">
+          <span class="hello">Hello, my name is</span>
+          <h2>I build scalable web applications.</h2>
+          <p>
+            I am a Computer Science student and web developer specializing in
+            <strong>Laravel PHP</strong>, custom
+            <strong>WordPress integrations</strong>, and automated API
+            workflows. I focus on creating fast, reliable digital experiences.
+          </p>
+          <p>
+            <a href="registration.html" class="btn btn-primary"
+              >Send Project Inquiry</a
+            >
+            <!-- INLINE JavaScript (event handler attribute) -->
+            <button
+              type="button"
+              class="btn"
+              onclick="
+                alert(
+                  'Welcome to my portfolio! Open the Planner to build a project plan and get an instant quotation.',
+                )
+              "
+            >
+              Show welcome message
+            </button>
+          </p>
+        </div>
+        <img
+          src="profile.jpeg"
+          alt="Portrait of Muhammad Ahmad"
+          width="210"
+          height="210"
+        />
+      </section>
 
-                <!-- Profile Picture with Blue Glowing Border -->
-                <div style="text-align: center; flex-shrink: 0; margin: 0 auto;">
-                    <img src="profile.jpeg" alt="Portrait of Muhammad Ahmad" style="width: 210px; height: 210px; object-fit: cover; border-radius: 16px; border: 3px solid #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); display: block;">
-                </div>
+      <!-- Planner introduction + no-JavaScript notice -->
+      <section class="card">
+        <h2>Project Planner</h2>
+        <p class="muted">
+          Explore the services I offer, choose quantities and receive an instant
+          quotation that includes any discount and service charge. You can then
+          check the quotation against your budget and send me a project request
+          through the <a href="registration.html">inquiry form</a>.
+        </p>
+        <p>
+          <a href="planner.html" class="btn btn-primary">Open the Planner</a>
+        </p>
+        <p class="notice">
+          <strong>JavaScript required:</strong> the planner, the summary below
+          and the form validation need JavaScript. If scripting is unavailable,
+          please email
+          <a href="mailto:ahmad.dummy@example.com">ahmad.dummy@example.com</a>
+          and I will send a quotation manually.
+        </p>
+      </section>
 
-            </div>
-        </section>
+      <!-- Summary calculated by the EMBEDDED script below -->
+      <section class="card">
+        <h2>Service Summary</h2>
+        <p class="muted">
+          Calculated from the data in <code>data.js</code> when the page loads.
+        </p>
+        <dl class="stats">
+          <div>
+            <dt>Available services</dt>
+            <dd id="record-count">–</dd>
+          </div>
+          <div>
+            <dt>Lowest price</dt>
+            <dd id="lowest-price">–</dd>
+          </div>
+          <div>
+            <dt>Highest price</dt>
+            <dd id="highest-price">–</dd>
+          </div>
+        </dl>
+      </section>
 
-        <!-- Section 2: Core Competencies -->
-        <section style="background-color: #131c2c; padding: 40px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 15px 30px rgba(0,0,0,0.3);">
-            <h2 style="font-size: 1.8rem; margin-top: 0; margin-bottom: 20px; color: #38bdf8; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;">Core Technical Skills</h2>
-            
-            <p style="color: #cbd5e1; margin-bottom: 20px;">Key frameworks and systems I utilize in production environment development:</p>
-            
-            <ul style="color: #94a3b8; font-family: 'Fira Code', monospace; line-height: 2.2; padding-left: 20px; margin: 0;">
-                <li><strong style="color: #f8fafc;">Backend Frameworks:</strong> Laravel PHP, Nova Admin Panels, Model Context Protocol (MCP)</li>
-                <li><strong style="color: #f8fafc;">CMS & E-Commerce:</strong> Custom WordPress Plugins, Shortcodes, WooCommerce</li>
-                <li><strong style="color: #f8fafc;">Database Engineering:</strong> MySQL, SQL Common Table Expressions (CTEs), Triggers</li>
-                <li><strong style="color: #f8fafc;">Systems & DevOps:</strong> Linux System Administration, Git VCS, Python CLI Environments</li>
-            </ul>
-        </section>
-
+      <!-- Original skills section from Assignment 2 -->
+      <section class="card">
+        <h2>Core Technical Skills</h2>
+        <p style="color: #cbd5e1">
+          Key frameworks and systems I utilize in production environment
+          development:
+        </p>
+        <ul class="skills">
+          <li>
+            <strong>Backend Frameworks:</strong> Laravel PHP, Nova Admin Panels,
+            Model Context Protocol (MCP)
+          </li>
+          <li>
+            <strong>CMS &amp; E-Commerce:</strong> Custom WordPress Plugins,
+            Shortcodes, WooCommerce
+          </li>
+          <li>
+            <strong>Database Engineering:</strong> MySQL, SQL Common Table
+            Expressions (CTEs), Triggers
+          </li>
+          <li>
+            <strong>Systems &amp; DevOps:</strong> Linux System Administration,
+            Git VCS, Python CLI Environments
+          </li>
+        </ul>
+      </section>
     </main>
 
-    <!-- Footer -->
-    <footer style="background-color: #131c2c; padding: 25px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 40px;">
-        <p style="color: #94a3b8; font-family: 'Fira Code', monospace; font-size: 0.85rem; margin: 0;">
-            &copy; 2026 Muhammad Ahmad (Fa-24-BSCS-250, Section I). All rights reserved.
-        </p>
+    <footer>
+      <p>
+        &copy; 2026 Muhammad Ahmad (Fa-24-BSCS-250, Section I). All rights
+        reserved.
+      </p>
     </footer>
 
-</body>
+    <!-- data.js must load first so `catalogue` exists for the embedded script -->
+    <script src="data.js"></script>
+
+    <!-- EMBEDDED JavaScript -->
+    <script>
+      "use strict";
+
+      // Returns { count, lowest, highest } for an array of records.
+      function summariseCatalogue(records) {
+        let lowest = records[0].price;
+        let highest = records[0].price;
+        for (let i = 1; i < records.length; i++) {
+          if (records[i].price < lowest) {
+            lowest = records[i].price;
+          } else if (records[i].price > highest) {
+            highest = records[i].price;
+          }
+        }
+        return { count: records.length, lowest: lowest, highest: highest };
+      }
+
+      function formatPKR(amount) {
+        return (
+          "PKR " +
+          amount.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })
+        );
+      }
+
+      if (catalogue.length > 0) {
+        const summary = summariseCatalogue(catalogue);
+        document.getElementById("record-count").textContent = summary.count;
+        document.getElementById("lowest-price").textContent = formatPKR(
+          summary.lowest,
+        );
+        document.getElementById("highest-price").textContent = formatPKR(
+          summary.highest,
+        );
+      } else {
+        document.getElementById("record-count").textContent = "0";
+      }
+    </script>
+  </body>
 </html>

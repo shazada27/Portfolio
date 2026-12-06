@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Planner | Muhammad Ahmad</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Project Planner &amp; Quotation</h1>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="planner.html" class="nav-link active-page" aria-current="page"
+        >Planner</a
+      >
+      <a href="information.html" class="nav-link">Information</a>
+      <a href="registration.html" class="nav-link">Inquiry</a>
+    </nav>
+
+    <main class="container">
+      <p class="muted">
+        Browse services, add them to your plan and see your quotation. Support
+        add-ons can only be added once your plan contains at least one
+        development or automation service.
+      </p>
+
+      <!-- A. Catalogue -->
+      <section class="card" aria-labelledby="catalogue-heading">
+        <h2 id="catalogue-heading">Available Services</h2>
+
+        <div class="toolbar">
+          <div>
+            <label for="search-input">Search by name</label>
+            <input
+              type="text"
+              id="search-input"
+              name="search"
+              placeholder="e.g. laravel"
+              autocomplete="off"
+            />
+          </div>
+          <div>
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <button type="button" class="btn" id="reset-filters">
+            Show full list
+          </button>
+        </div>
+
+        <p
+          class="msg"
+          id="catalogue-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="table-wrap">
+          <table class="stack" id="catalogue-table">
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Category</th>
+                <th scope="col">Unit price</th>
+                <th scope="col">Capacity</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="catalogue-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- B. Plan -->
+      <section class="card" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Your Plan</h2>
+        <p class="msg" id="plan-message" role="status" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table class="stack" id="plan-table">
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Unit price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="plan-body"></tbody>
+          </table>
+        </div>
+
+        <p>
+          <button type="button" class="btn btn-danger" id="clear-plan">
+            Clear plan
+          </button>
+        </p>
+      </section>
+
+      <!-- C. Quotation -->
+      <section class="card" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Quotation</h2>
+        <dl class="quote">
+          <dt>Distinct items selected</dt>
+          <dd id="distinct-count">0</dd>
+          <dt>Subtotal</dt>
+          <dd id="subtotal">PKR 0.00</dd>
+          <dt>Discount</dt>
+          <dd id="discount">PKR 0.00</dd>
+          <dt>Service charge</dt>
+          <dd id="service-charge">PKR 0.00</dd>
+          <dt class="total-row">Final total</dt>
+          <dd class="total-row" id="final-total">PKR 0.00</dd>
+        </dl>
+        <p class="muted" id="rules-note"></p>
+        <p class="msg msg-error" id="quote-error" role="alert"></p>
+      </section>
+
+      <!-- D. Budget -->
+      <section class="card" aria-labelledby="budget-heading">
+        <h2 id="budget-heading">Check Your Budget</h2>
+        <div class="budget-row">
+          <div class="field">
+            <label for="budget-input">Your budget (PKR)</label>
+            <input
+              type="text"
+              id="budget-input"
+              name="budget"
+              inputmode="decimal"
+              placeholder="e.g. 100000"
+              autocomplete="off"
+            />
+          </div>
+          <button type="button" class="btn btn-primary" id="check-budget">
+            Check budget
+          </button>
+        </div>
+        <p
+          class="budget-result"
+          id="budget-result"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+
+      <p>
+        <a class="btn btn-primary" href="registration.html"
+          >Continue to the inquiry form</a
+        >
+      </p>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2026 Muhammad Ahmad (Fa-24-BSCS-250, Section I). All rights
+        reserved.
+      </p>
+    </footer>
+
+    <!-- Order matters: data first, then the planner logic that uses it -->
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+  </body>
+</html>
